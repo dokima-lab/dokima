@@ -454,8 +454,9 @@ Frictionless-package writers · signing `verified.json` · AFM force curves.
 ## 15. Open questions
 1. ~~§2.5 tool registration~~: decided, one core extension reads manifests.
 2. ~~§3.2 array format~~: decided, `.npy` + JSON, and Zarr for very large arrays.
-3. ~~Package names~~: `dokima-core` (PyPI, import `dokima_core`) and `dokima` (npm), to be registered under the
-   project's accounts before the first release, and installed only from those exact names (no lookalike packages).
+3. ~~Package names~~: `dokima-core` (PyPI, import `dokima_core`) and `@dokima-lab/dokima` (npm; the command
+   is still `dokima`), installed only from those exact names (no lookalike packages). npm refuses the plain
+   name `dokima` as too similar to an existing package.
 4. The ISO 6892-1 clauses, the Annex G modulus window, the yield-drop rule, the extensometer classes and
    the ISO 25178-2 edition. **[verify]** against the standards before weeks 7–8.
 5. pyarrow size (§3.1). **[verify]** in week 4.
