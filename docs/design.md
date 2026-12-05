@@ -107,15 +107,27 @@ my-project/
       uv.lock                  ← exact Python package versions for this workflow
       notebook.py              ← marimo notebook that re-runs the analysis
       report.html              ← step-by-step record, updated after each step
-  .dokima/                     ← hidden: history, settings
+  .dokima/                     ← hidden: history, Dokima's lock file
 ```
 - **Referenced, never copied.** Raw data stays where it is; the project records each file's path and
   fingerprint in a manifest. We don't use filesystem links: on Windows, symbolic links need Developer Mode
   or admin, and a hard link is the same physical file, so writing through it would change the original.
+- **raw.json** lists each file with a short id (R1, R2, …; a counter keeps them from being reused), its path, real path (links
+  resolved), path relative to the project, SHA-256, size, and earlier paths and fingerprints. Files are
+  added with `/raw add` or by the model's `add_raw_files` tool; the project's own files are never raw data,
+  and the home folder or the top of a drive is never made a project.
+- **Checks:** every listed file is fully fingerprinted at session start, and files the model read or
+  searched are checked again after each run. There is no fingerprint cache, so a changed file is never
+  reported as unchanged; a file that changes while it is read (still being exported) is reported, not
+  fingerprinted.
 - **Missing or changed files:** if a file is gone or its fingerprint changed, the agent says so in plain
-  words and offers to help locate it, rather than failing.
+  words with a next step, and the model is told not to use it. For a missing file Dokima searches nearby
+  (bounded: 20,000 entries, 10 s) and only reports files whose full fingerprint matches; **only the user
+  relinks** (`/raw relink`). A changed file stays marked until the user accepts the new version
+  (`/raw accept`, old fingerprint kept) or restores the original.
 - **Network drives** (mainly Windows) get a plain warning that protection there is detection-only, and the
-  work continues on that basis.
+  work continues on that basis. At session start their files are checked by size only; the full check
+  happens when they are used.
 
 ### 5.3 Sandbox (layered)
 | Layer | macOS | Linux | Windows |

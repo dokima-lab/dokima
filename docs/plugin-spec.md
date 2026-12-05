@@ -302,8 +302,8 @@ fingerprints before and after, and the report says "light protection".
 ```json
 {
   "plugins": [{"name": "tensile", "version": "0.1.0", "tree_sha256": "…", "badge": "Verified"}],
-  "raw_files": [{"path": "/data/tensile/batch3.zs2", "sha256": "…", "reader": "read-zwick-zs2@0.1.0",
-                 "table": "batch3_S3.table.json", "table_sha256": "…"}],
+  "raw_files": [{"raw_id": "R1", "path": "/data/tensile/batch3.zs2", "sha256": "…",
+                 "reader": "read-zwick-zs2@0.1.0", "table": "batch3_S3.table.json", "table_sha256": "…"}],
   "column_map": [{"field": "force.unit", "answer": "kN", "source": {"type": "user_message", "message_id": 2}}],
   "measured_inputs": {
     "width": {"value": 12.5, "unit": "mm",
@@ -315,6 +315,9 @@ fingerprints before and after, and the report says "light protection".
   "sandbox": "full"
 }
 ```
+`raw_id` is the file's id in the project's `raw.json`, so a file the user relinked after a move keeps its
+provenance; `path` and `sha256` are the values at the time of the run.
+
 **Check rules per source type:**
 | Source | Number inputs | Choice/yes-no inputs |
 |---|---|---|
